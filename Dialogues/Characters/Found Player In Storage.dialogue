@@ -1,22 +1,23 @@
 ~ start
+if GameStates.has_done("kitchen_cups_search"):
+	=> END
 You head into storage to snoop, only to run into the Maidbot.
-do Misc.move_caught_player_in_storage_room_scene(Enums.NPCS.MAID_BOT)
+do Misc.noir_stage_npcs([Enums.NPCS.MAID_BOT], "storage", "Metallic footsteps halt right behind you...", "door_burst")
 Maidbot 723: Esteemed customer, I'm afraid this area is off-limits to you.
-You: My apologies. I was merely searching for anything that could help my investigation into the murder. I reckon an unsolved murder would be terrible on a Maidbot's record.
-Maidbot 723 (calculating): There are clauses that allow passengers into this area for emergencies. Murder should count under emergencies.
-Maidbot 723: Very well. You may search the kitchen. However, you are completely forbidden from the storage area. Under no circumstances are you to enter there.
-You: Thank you kindly for your consideration.
+You: My apologies. I reckon an unsolved murder would be terrible on a Maidbot's record.
+Maidbot 723 (calculating): Murder counts under emergency clauses. You may search the kitchen, but you are strictly forbidden from the storage area.
 - Search the kitchen
-	You ruffle through the kitchen, not exactly sure what you're looking for—knives, unknown liquids, strange substances, anything. You find none of those.
-	What you do find is a tray designed for eight cups, two of which are missing.
+	You ruffle through the kitchen and spot a tray designed for eight cups — two of which are missing.
 	You: Were there always six cups here?
-	Maidbot 723: How strange. I counted eight here just yesterday.
-	You: You thin—
-	Maidbot 723: Redirecting cost of missing cups to train-fare tickets. Thank you for your help, Detective David.
-	You: ... You're welcome.
-	Maidbot 723: Very well. I believe you are done with your search now, Detective. Do enjoy the rest of your night.
-	You (in your mind): Just perfect.
-- Search the storage 
-	You Got Killed
+	Maidbot 723: How strange. I counted eight here just yesterday. Redirecting cost of missing cups to train-fare tickets. Thank you, Detective David.
+	set GameStates.found_missing_cups = true
+	do GameStates.add_clue("missing_cups", "Missing Tea Cups (6 of 8)", "Two cups are missing from the kitchen's 8-cup tray.", "Someone served two drinks last night — two cups are unaccounted for.")
+	do GameStates.mark_done("kitchen_cups_search", 0)
+	Maidbot 723: Very well. I believe you are done for tonight, Detective. Do enjoy the rest of your night.
+	do Misc.noir_disperse_npcs([Enums.NPCS.MAID_BOT], "Maidbot 723 escorts you back out of the kitchen...")
+	do GameStates.set_day_at_least(2)
+	do GameStates.set_objective("Day 2: Report your findings to Diana Robinson")
+- Search the storage (forbidden)
+	Maidbot 723: Emergency. Unauthorized entry detected. Applying self-defense measures.
 	do Misc.kill_player()
 => END

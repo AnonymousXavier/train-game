@@ -19,7 +19,12 @@ func _input(event: InputEvent) -> void:
 			activated.emit()
 
 func _on_body_entered(body: Node3D) -> void:
-	hint_label.show()
+	# Doors handle themselves automatically; Chairs register in the clean bottom Interaction Picker
+	var p := get_parent()
+	if p != null and ("Door" in p.name or p.has_method("_on_actionable_in_range") or p.has_method("start_interaction")):
+		hint_label.hide()
+	else:
+		hint_label.show()
 	in_range.emit(body)
 	body_in_range = true
 	

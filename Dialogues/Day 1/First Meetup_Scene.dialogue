@@ -1,23 +1,20 @@
 ~ start
 
 do Misc.bark("'A Bloody Mutt'")
-do Misc.move_npc_scream_scene(Enums.NPCS.DIANA)
-do wait(4)
+do Misc.noir_stage_npcs([Enums.NPCS.DIANA], "scream", "A carriage door slams open behind you...", "door_burst")
 do Misc.bark("Great - Another One")
 
 Diana Robinson: "Wh-what happened here!?"
 You: "I don't know; I just got here."
 Racheal Solomon: "I-I-I [wait=0.5]"
-Diana Robinson: "Talk, dammit!""
+Diana Robinson: "Talk, dammit!"
 Racheal Solomon: "I... [wait=0.5] I was on my way to get breakfast when I found him lying there. I swear, I know nothing else."
 do Misc.bark("Fuck", Enums.NPCS.DIANA)
+She fires her pistol into the roof!
+do Misc.noir_gunshot()
 Diana Robinson: "I want everyone in the common dining, now!"
 
-do Misc.move_npc_scream_scene(Enums.NPCS.FESTUS)
-do Misc.move_npc_scream_scene(Enums.NPCS.MAID_BOT)
-do Misc.move_npc_scream_scene(Enums.NPCS.RACHAEL)
-do Misc.move_npc_scream_scene(Enums.NPCS.LORD_HENRY)
-do Misc.move_npc_scream_scene(Enums.NPCS.GIDEON)
+do Misc.noir_stage_npcs([Enums.NPCS.FESTUS, Enums.NPCS.MAID_BOT, Enums.NPCS.RACHAEL, Enums.NPCS.LORD_HENRY, Enums.NPCS.GIDEON], "scream", "Hurried footsteps echo down the corridor...", "footsteps")
 
 Lord Henry: "What's with all the commotion? First the screaming and now this. It's like you commoners nev... oh"
 Lord Henry: (Covering his nose with a handkerchief) "How lovely"
@@ -45,7 +42,7 @@ The Partner's gun is still pointed at you
 You: "Fuck"
 - Deflect again 
 	do Misc.kill_player()
-	=> END!
+	=> END
 - Defend yourself
 	You: "You (hands raised, placatingly): I think it's still too early to jump to conclusions. We have three more days until we reach our destination. Why don't we take our time to investigate this mess."
 	You remove a badge from your pocket
@@ -64,15 +61,13 @@ Lord Henry:  (rubbing his shoulders mockingly) "How screwy. Hahaha. And here I t
 He slaps his bodyguard's shoulder while laughing
 Lord Henry: "Come on, Gideon—let's leave these peasants. Breakfast should be pancakes, right?"
 Maidbot 723: Yes, young master
-
-do Misc.return_npc_to_default_position(Enums.NPCS.LORD_HENRY)
-do Misc.return_npc_to_default_position(Enums.NPCS.GIDEON)
-do Misc.return_npc_to_default_position(Enums.NPCS.MAID_BOT)
-
 Festus: "Just great."
-do Misc.return_npc_to_default_position(Enums.NPCS.FESTUS)
+
+do Misc.noir_disperse_npcs([Enums.NPCS.DIANA, Enums.NPCS.LORD_HENRY, Enums.NPCS.GIDEON, Enums.NPCS.MAID_BOT, Enums.NPCS.FESTUS, Enums.NPCS.RACHAEL], "One by one, the passengers return to their cabins...")
 
 [shake rate=20 level=10] Your Morning is Gone [/shake]
+do GameStates.advance_time_of_day()
+do GameStates.set_objective("Inspect the corpse & question suspects (Afternoon)")
 
 
 => END

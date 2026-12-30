@@ -1,6 +1,26 @@
 ~ start
 if not GameStates.Checkpoint_One[Enums.CHECKPOINT_ONE.SCREAM_INVESTIGATION_SCENE]:
-	Lord Henry: Let me be
+	Lord Henry: Let me be, peasant.
+elif GameStates.has_diana_search_permission:
+	Lord Henry: Since when do we allow peasants into my cabin?
+	You: My apologies, Milord. The Enforcer summoned Gideon for the investigation.
+	- Question about the murder [if not GameStates.has_done("henry_question")]
+		Lord Henry: Oh, are you suspecting me? What a funny joke. I was in my cabin all night and heard nothing.
+		do GameStates.mark_done("henry_question", 1)
+	- Recap his alibi ✓ [if GameStates.has_done("henry_question")]
+		You: Already asked Lord Henry — he laughed it off and insisted he stayed in First Class all night.
+	- Inquire about Gideon [if GameStates.searched_gideon_luggage and not GameStates.has_done("henry_inquire_gideon")]
+		You: Milord, I'm curious about your bodyguard's origins.
+		Lord Henry: That muscle-head approached me himself with low prices. Ex-military, apparently — all his former colleagues are either dead or joined those rebel bandits.
+		do GameStates.add_suspect_note("Gideon", "Lord Henry confirms Gideon sought out the bodyguard job himself; his former squadmates are dead or joined the rebels.")
+		do GameStates.mark_done("henry_inquire_gideon", 1)
+	- Recap what he said about Gideon ✓ [if GameStates.has_done("henry_inquire_gideon")]
+		You: Lord Henry already told me Gideon sought him out for cheap — ex-military, and all his former squadmates are dead or joined the rebels.
+	- Leave
 else:
-	The Noble Ignores you, His Bodyguard Gideon, Sends you back
+	if GameStates.has_done("henry_day1_brushoff"):
+		You: No point trying again — Gideon won't let me near Lord Henry without Diana's backing.
+	else:
+		The Noble ignores you completely. His hulking bodyguard Gideon steps forward and sends you back.
+		do GameStates.mark_done("henry_day1_brushoff", 1)
 => END

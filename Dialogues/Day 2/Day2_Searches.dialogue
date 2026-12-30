@@ -1,0 +1,64 @@
+~ search_festus
+You: The Enforcer wishes to speak to you. It's about the investigation.
+Festus: Shit, what could she possibly want now?
+Festus hurries out, leaving his bag unprotected.
+- Search his bag
+	You ruffle through rumpled clothes, loose change, and a range of different cigarette boxes.
+	do GameStates.add_clue("cigarette_box", "Empty Cigarette Box", "Taken from Festus's luggage.", "A crumpled black-market cigarette box from Festus's bag. Nothing directly linking him to the poison.")
+	do GameStates.use_action(1)
+- Leave it alone
+=> END
+
+~ search_rachael
+You: The Enforcer wishes to speak to you. It's about the investigation.
+Racheal: Hasn't she questioned me already? Why call on me again?
+She walks away grumbling, leaving her luggage unprotected.
+- Search her luggage
+	Beneath her mourning gowns you find rugged hiking gear, accounting ledgers, an abacus — and a blank envelope stamped at the bottom with the letters "SRN".
+	do GameStates.add_clue("srn_envelope", "SRN Envelope", "Found hidden inside Racheal's accounting ledgers.", "A blank envelope bearing the letters 'SRN' (Songhai Resistance Network), found alongside hiking gear hidden under mourning clothes.")
+	do GameStates.add_suspect_note("Racheal Solomon", "Hiding hiking gear and an SRN-stamped envelope under her mourning dress. Connected to the Songhai Resistance Network.")
+	do GameStates.use_action(1)
+- Leave it alone
+=> END
+
+~ search_maidbot_storage
+You: Excuse me. The Enforcer wishes to speak to you. It is an official request.
+Maidbot 723: But the revolu— *Searching database* — high-level instruction confirmed. The storage room is staff-only. Do not enter it.
+She leaves. The path to storage is open.
+- Search the storage crates
+	Inside the dusty crates beneath wood and beer, metal glints — newly manufactured rifles, crates of ammunition, and disassembled artillery pieces!
+	You: I've stumbled upon something I shouldn't have.
+	You pocket an empty pistol from the bottom of the pile.
+	do GameStates.add_clue("empty_pistol", "Unmarked SRN Pistol", "Found among smuggled weapons in the train's storage car.", "The train is secretly smuggling rifles, ammunition, and artillery to Eadricsburh. Maidbot 723 is protecting the cargo.")
+	do GameStates.add_suspect_note("Maidbot 723", "Glitched about 'the revolution'. Guarding a storage car full of smuggled rebel weapons.")
+	- Leave quickly
+		You slip out just before Maidbot 723 returns.
+		do GameStates.use_action(1)
+	- Keep searching
+		Maidbot 723: Intruder detected... *Tshssk*. Cargo compromised. The revolution must be protected.
+		The Maidbot kills you.
+		do Misc.kill_player()
+- Stay out of storage
+=> END
+
+~ search_gideon_and_henry
+You: The Enforcer wishes to speak to you regarding the investigation. Even if Lord Henry can protect you, can he protect your family from the Wolf Corps?
+Gideon: ...Sigh. Very well. The first-class cabin is off-limits to you.
+He leaves. You slip into First Class.
+- Search Gideon's luggage
+	His luggage is spartan, but tucked into the side is a faded photo of a young Gideon in Songhai armed forces uniform — scribbled on the back, '88th guerrilla squadron.'
+	Beneath the seat lies an expensive, empty alcohol bottle. You sniff it — it doesn't smell like alcohol!
+	set GameStates.searched_gideon_luggage = true
+	do GameStates.add_clue("gideon_photo", "Faded 88th Guerrilla Photo", "Found in Gideon's spartan luggage.", "Young Gideon in coarse green Songhai military uniform holding a rifle. Back reads: '88th guerrilla squadron.'")
+	do GameStates.add_clue("poison_bottle", "Suspicious Empty Bottle", "Tucked under the seat beside Gideon's luggage.", "Looks like an expensive liquor bottle, but it doesn't smell like alcohol at all — likely held the odorless poison that killed Godswill.")
+	do GameStates.add_suspect_note("Gideon", "Ex-Songhai soldier (88th guerrilla squadron). Hid an empty bottle that doesn't smell like alcohol.")
+	do GameStates.use_action(1)
+- Speak to Lord Henry
+	Lord Henry: Since when do we allow peasants into my cabin? Gideon!
+	You: The Enforcer summoned him, Milord. I'm just investigating the murder.
+	- Inquire about Gideon [if GameStates.searched_gideon_luggage]
+		Lord Henry: That muscle-head approached me himself with low prices. Ex-military, apparently — all his former colleagues are either dead or joined those rebel bandits.
+		do GameStates.add_suspect_note("Gideon", "Lord Henry confirms Gideon sought out the bodyguard job himself; his former squadmates are dead or joined the rebels.")
+		do GameStates.use_action(1)
+	- Leave quietly
+=> END
