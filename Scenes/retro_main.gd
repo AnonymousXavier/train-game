@@ -386,22 +386,22 @@ func _build_train_undercarriage() -> void:
 		return
 
 	var iron_mat := StandardMaterial3D.new()
-	iron_mat.albedo_color = Color(0.22, 0.21, 0.25)
-	iron_mat.metallic = 0.22
-	iron_mat.roughness = 0.58
+	iron_mat.albedo_color = Color(0.11, 0.11, 0.14)
+	iron_mat.metallic = 0.55
+	iron_mat.roughness = 0.55
 
 	var steel_mat := StandardMaterial3D.new()
-	steel_mat.albedo_color = Color(0.62, 0.64, 0.70)
-	steel_mat.metallic = 0.30
-	steel_mat.roughness = 0.36
+	steel_mat.albedo_color = Color(0.30, 0.32, 0.38)
+	steel_mat.metallic = 0.72
+	steel_mat.roughness = 0.38
 
 	var brass_mat := StandardMaterial3D.new()
-	brass_mat.albedo_color = Color(0.94, 0.72, 0.30)
-	brass_mat.metallic = 0.30
-	brass_mat.roughness = 0.32
+	brass_mat.albedo_color = Color(0.76, 0.56, 0.24)
+	brass_mat.metallic = 0.70
+	brass_mat.roughness = 0.35
 
 	var skirt_mat := StandardMaterial3D.new()
-	skirt_mat.albedo_color = Color(0.24, 0.08, 0.10)
+	skirt_mat.albedo_color = Color(0.18, 0.06, 0.08)
 	skirt_mat.roughness = 0.72
 
 	var under_root := Node3D.new()

@@ -65,9 +65,9 @@ func _build_materials() -> void:
 	mat_tree = _make_mat(Color(0.26, 0.46, 0.28), 1.0, true)
 	mat_pole = _make_mat(Color(0.32, 0.23, 0.16), 1.0, true)
 	mat_cloud = _make_mat(Color(0.98, 0.99, 1.0), 1.0, true)
-	mat_tie = _make_mat(Color(0.26, 0.18, 0.12))
-	mat_rail = _make_mat(Color(0.60, 0.62, 0.68), 0.38)
-	mat_rail.metallic = 0.35
+	mat_tie = _make_mat(Color(0.22, 0.15, 0.10))
+	mat_rail = _make_mat(Color(0.52, 0.54, 0.60), 0.35)
+	mat_rail.metallic = 0.65
 	mat_lamp_bulb = _make_mat(Color(1.0, 0.80, 0.40), 0.2, true)
 	mat_lamp_bulb.emission_enabled = true
 	mat_lamp_bulb.emission = Color(1.0, 0.72, 0.30)
