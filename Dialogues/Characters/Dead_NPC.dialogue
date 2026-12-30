@@ -1,13 +1,18 @@
 ~ start
-You bend down and observe the condition of the corpse
-The corpse lies motionless on the ground, hands folded on its chest in a state of rigor mortis. A trail of blood leaks from its mouth, nose, and eyes
+if GameStates.has_done("inspect_corpse"):
+	You: I've already searched the body. No external wounds or bruises — just blood from his mouth, nose, and eyes. I remember finding that small brass key hidden in his sock.
+	=> END
+You bend down and observe the condition of the corpse.
+The corpse lies motionless on the ground, hands folded on its chest in a state of rigor mortis. A trail of blood leaks from its mouth, nose, and eyes.
 Carefully unbuttoning the shirt and moving the hands, you find no obvious wounds or bruises on the body.
-You: "He likely wasn't beaten or stabbed to death"
+You: "He likely wasn't beaten or stabbed to death."
 That is all you can tell from this search. Anything more would require a proper autopsy, for which you lack the tools.
-Sighing, you ruffle through his pockets for anything that might help
-Nothing. It's all been carried by his partner
-You move on to his trousers. Still nothing
-Desperate for any leads, you search his socks
-You find a key hidden there
-[wave amp=25 freq=5]Key[/wave] added to inventory
+Sighing, you ruffle through his pockets for anything that might help — nothing. His partner already emptied them.
+Desperate for any leads, you search his socks.
+You find a small brass key hidden there!
+set GameStates.inspected_corpse = true
+do GameStates.add_clue("sock_key", "Small Brass Key", "Hidden inside Godswill Samson's sock.", "A small, unmarked brass key concealed in the victim's sock — too small for a cabin door. Possibly for a lockbox or journal.")
+do GameStates.add_suspect_note("Godswill Samson", "No stab or blunt wounds. Blood from mouth, nose, and eyes suggests poison. Hid a small brass key in his sock.")
+do GameStates.mark_done("inspect_corpse", 1)
+[wave amp=25 freq=5]Small Brass Key[/wave] added to Case Inventory!
 => END

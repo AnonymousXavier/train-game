@@ -1,8 +1,148 @@
 ~ start
 if not GameStates.Checkpoint_One[Enums.CHECKPOINT_ONE.SCREAM_INVESTIGATION_SCENE]:
 	Diana: ....
+elif GameStates.deadline_triggered:
+	=> final_deadline
+elif GameStates.current_day >= 3:
+	Diana: Eadricsburh is almost in sight, Detective. Give me a name — or tell me what you've found.
+	=> day2_menu
+elif GameStates.current_day >= 2:
+	Diana: Did you find the killer, or have you finally come to confess?
+	You: Neither yet — let's talk about what I've uncovered.
+	=> day2_menu
 else:
-	You Got Shot
+	Diana: I gave you three days, David. Don't waste my time before you have real leads — get out of my sight!
+	- Push your luck anyway
+		Diana: I warned you!
+		do Misc.noir_gunshot()
+		You got shot!
+		do Misc.kill_player()
+	- Back off
+=> END
+
+~ day2_menu
+- Brief Diana on everything you've found
+	if not GameStates.heard_midnight_conversation and not GameStates.found_missing_cups and not GameStates.has_clue("srn_envelope") and not GameStates.has_clue("empty_pistol") and not GameStates.has_clue("poison_bottle") and not GameStates.diary_unlocked:
+		You: I'm still piecing together the timeline from the passengers.
+		Diana: Then stop standing around and go dig up something concrete!
+	else:
+		if GameStates.heard_midnight_conversation:
+			You: Passengers heard two people speaking in hushed voices past midnight — right around the time your partner was killed in the dining car.
+			Diana: That narrows the window. One of those voices had to be Godswill.
+		if GameStates.found_missing_cups:
+			You: Two cups are missing from an eight-cup tray in the kitchen. Combined with the lack of wounds, someone poisoned him over a drink.
+			Diana: Poisoned over a drink... cold-blooded bastard.
+		if GameStates.has_clue("srn_envelope"):
+			You: Racheal Solomon isn't just a grieving widow — she's hiding hiking gear and an SRN envelope under her mourning dress.
+			Diana: Rebel contacts on this train? Keep your eyes on her, though an envelope doesn't prove she poisoned him.
+		if GameStates.has_clue("empty_pistol"):
+			You: The storage car is packed with smuggled rifles and artillery, and Maidbot 723 is glitching out about protecting a revolution.
+			Diana: Dammit... we're sitting on a powder keg. Find the killer first; we'll deal with the cargo at Eadricsburh.
+		if GameStates.diary_unlocked:
+			You: I unlocked your partner's hidden diary. Godswill wasn't hunting the rebels — he was traveling to Eadricsburh to negotiate peace with the SRN.
+			Diana: ...He never told me. That stubborn fool thought he could stop the bleeding on his own.
+		if GameStates.has_clue("poison_bottle") and GameStates.has_clue("gideon_photo"):
+			if GameStates.has_done("henry_inquire_gideon"):
+				You: Gideon was in Songhai's 88th Guerrilla Squadron — Lord Henry confirmed Gideon sought him out himself, and his entire squad was wiped out or driven into the rebellion. Plus I found an empty odorless bottle tucked under his seat.
+				Diana: Motive and weapon... that's enough to bring him to his knees, David. Say the word and make your accusation.
+			else:
+				You: I found an old Songhai military photo in Gideon's luggage and an odd odorless bottle under the First-Class seat.
+				Diana: Suspicious, sure — but why would a noble's quiet bodyguard target my partner? Dig up his motive before you point a finger.
+	=> day2_menu
+- Ask to search Godswill's suitcase [if not GameStates.has_done("diana_suitcase")]
+	You: Let me inspect your partner's belongings — you can watch me do it.
+	Diana: ...Fine. Do it quick.
+	Under Diana's watchful gaze, your fingers brush a thin locked booklet tucked inside the suitcase lining!
+	The train jolts over a rail joint. You slip Godswill's Locked Diary into your coat!
+	do GameStates.add_clue("locked_diary", "Godswill's Locked Diary", "Hidden in the lining of Godswill's suitcase.", "A thin unmarked journal sealed with a tiny brass lock.")
+	do GameStates.add_suspect_note("Diana Robinson", "Was asleep the night of the murder and didn't know Godswill kept a hidden diary.")
+	if GameStates.diary_unlocked:
+		You (in your mind): Wait — the small brass key from his sock fits the lock! I can read every entry in my Case Notebook now.
+	You: May I use your name to search the other passengers' luggage?
+	Diana: Fine. Do whatever it takes — just bring me the bastard who killed him.
+	set GameStates.has_diana_search_permission = true
+	do GameStates.mark_done("diana_suitcase", 1)
+	=> END
+- Make your final move / accusation [if GameStates.current_day >= 2]
+	=> accuse_menu
+- Leave for now
+=> END
+
+~ final_deadline
+Diana: We're at Eadricsburh Station, David. Three days are up — no more walking around, no more excuses!
+Diana draws her pistol, eyes locked on you.
+Diana: Name the killer right now... or take your chances.
+=> accuse_menu
+
+~ accuse_menu
+You: Time to make the call.
+- Accuse Gideon (The Bodyguard)
+	You: It was Gideon — Lord Henry's bodyguard.
+	Diana: What?! Why would a noble's hired muscle poison a Wolf Corps officer?
+	if GameStates.has_decisive_proof_against_gideon():
+		You: Because he's not just a bodyguard. Look at this faded photo from his luggage — he fought in Songhai's 88th Guerrilla Squadron, and Lord Henry himself confirmed Gideon sought him out after his squadmates were destroyed by your forces!
+		You: Tucked under his seat was an expensive bottle that doesn't smell like alcohol at all. He used it to poison the native officer he saw as a traitor to Songhai!
+		if GameStates.diary_unlocked:
+			You: The tragedy? Godswill's own diary proves he was traveling to Eadricsburh to negotiate peace with the resistance.
+		do Misc.noir_stage_npcs([Enums.NPCS.GIDEON], "scream", "Diana levels her pistol at the doorway as Gideon steps forward...", "door_burst")
+		Gideon: ...He wore the Mercian uniform while my people bled. I regret nothing.
+		Diana: Hands up, traitor. You're coming with me in irons.
+		Diana lowers her gaze for a brief moment toward you.
+		Diana: "...You actually pulled it off, Detective. Eadricsburh could use someone with your eyes."
+		do GameStates.trigger_case_solved("JUSTICE AT EADRICSBURH", "You exposed Gideon as the killer with his 88th Guerrilla Squadron photo and the odorless poison bottle.\n\nAs the express pulls into Eadricsburh, Gideon is led away in irons and Detective David Amos reclaims his badge and his future.", "ENDING 1/5 — TRUE ENDING")
+	else:
+		Diana: That's a bold accusation with zero hard proof!
+		if GameStates.deadline_triggered:
+			=> framed_ending
+		=> END
+- Frame Lord Henry using the First-Class bottle [if GameStates.can_frame_lord_henry()]
+	You: Look at the bottle found tucked under the First-Class seat, Diana. Expensive Mercian vintage — filled with odorless poison. Only Lord Henry drinks like that, and everyone knows he despises the Wolf Corps.
+	Diana narrows her eyes, staring at the First-Class compartment with a cold smile.
+	Diana: A colonial noble murdering a Wolf Corps Enforcer? My commander has been waiting years for an excuse to break the St. John-Montagu family.
+	do Misc.noir_stage_npcs([Enums.NPCS.LORD_HENRY, Enums.NPCS.GIDEON], "scream", "Wolf Corps officers storm First Class at Eadricsburh Station...", "door_burst")
+	Lord Henry: Unhand me, you filthy mutts! My father will have your heads!
+	Gideon watches in stunned silence as his master is dragged off the train — his own hands clean, his secret buried forever.
+	do GameStates.trigger_case_solved("ARISTOCRAT'S FALL", "You turned the Wolf Corps' ambition against Lord Henry using the First-Class bottle.\n\nAn innocent manchild goes down in a colonial scandal, the true killer walks free in the shadows, and Diana rewards your ruthlessness with a quiet promotion.", "ENDING 2/5 — POLITICAL TWIST")
+- Accuse Lord Henry (without evidence) [if not GameStates.can_frame_lord_henry()]
+	Diana: Accusing a colonial noble with empty hands? Are you trying to get us both executed?!
+	do Misc.noir_gunshot()
 	do Misc.kill_player()
-	
+- Side with the SRN — Warn Racheal & Maidbot [if GameStates.can_join_rebellion()]
+	You look at Diana's gun, then back toward the storage car full of Songhai rifles and Racheal's ledgers.
+	You: You know what, Diana? The Wolf Corps kicked me out for digging into your rotten empire. Keep your badge.
+	Before Diana can react, Maidbot 723 triggers the emergency steam vents — filling the carriage in blinding white fog!
+	do Misc.noir_stage_npcs([Enums.NPCS.RACHAEL, Enums.NPCS.MAID_BOT], "scream", "Steam hisses through the corridor as the train slows outside Eadricsburh...", "door_burst")
+	Maidbot 723: Revolution protocol engaged. Welcome aboard, Detective David.
+	Racheal: With your knowledge of Wolf Corps networks, the Songhai Resistance finally has a fighting chance!
+	do GameStates.trigger_case_solved("THE SONGHAI DAWN", "You walked away from the Wolf Corps and sided with Racheal Solomon and Maidbot 723.\n\nUnder cover of the Eadricsburh coastal mist, the rebel weapons reach the Resistance base — and a disgraced detective becomes Songhai's sharpest insurgent.", "ENDING 3/5 — REBEL ENDING")
+- Cut a deal with Festus & vanish into the black market [if GameStates.can_escape_with_festus()]
+	You: Forget the Wolves, forget the rebels. I'm done being a pawn.
+	You slip past Diana into the vestibule where Festus has already pried open the service hatch as the train slows near the harbor!
+	do Misc.noir_stage_npcs([Enums.NPCS.FESTUS], "scream", "The coastal wind howls through the open carriage door...", "footsteps")
+	Festus: Knew you were smarter than you looked, Detective! Eadricsburh's underworld pays way better than the Wolves anyway!
+	Together you leap into the foggy embankment as the express roars into the station without you.
+	do GameStates.trigger_case_solved("VANISH INTO THE MIST", "Using your leverage over Festus, you abandoned the investigation entirely and slipped off the Eadricsburh Express.\n\nDiana never catches you — and by morning, a sharp new fixer is quietly running the coastal black market.", "ENDING 4/5 — ROGUE ENDING")
+- Accuse Racheal Solomon
+	You: Racheal is tied to the Songhai Resistance Network — she must have killed him!
+	Diana: She's an accountant smuggling envelopes, David, not a poisoner. You missed the real killer!
+	do Misc.noir_gunshot()
+	do Misc.kill_player()
+- Accuse Festus (The Thief)
+	Diana: That rat barely has the spine to pick a lock, let alone poison a Wolf Corps Enforcer!
+	do Misc.noir_gunshot()
+	do Misc.kill_player()
+- Accuse Maidbot 723
+	Maidbot 723: Accusation registered. Initiating emergency self-defense protocols!
+	do Misc.noir_gunshot()
+	do Misc.kill_player()
+- Admit you don't know [if GameStates.deadline_triggered]
+	=> framed_ending
+- Hold on — not yet [if not GameStates.deadline_triggered]
+=> END
+
+~ framed_ending
+Diana: Your three days are up, David — and you've got nothing. Lucky for me, I already have a disgraced ex-detective with a grudge against the Wolf Corps standing right in front of me.
+The carriage doors fly open to a squad of Mercian Wolf Corps troopers on the Eadricsburh platform.
+Diana: Arrest him. Case closed.
+do GameStates.trigger_case_solved("THREE DAYS TOO LATE", "Time ran out at Eadricsburh Station without a proven killer.\n\nTrue to her word, Diana pinned Godswill Samson's murder on the disgraced detective David Amos — and the real killer vanished into the crowd.", "ENDING 5/5 — BAD ENDING")
 => END

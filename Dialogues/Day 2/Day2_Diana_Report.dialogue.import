@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://d3scj511roe5q"
+path="res://.godot/imported/Day2_Diana_Report.dialogue-5e15865c5d119b4d3e934d3e2ccc5e10.tres"
+
+[deps]
+
+source_file="res://Dialogues/Day 2/Day2_Diana_Report.dialogue"
+dest_files=["res://.godot/imported/Day2_Diana_Report.dialogue-5e15865c5d119b4d3e934d3e2ccc5e10.tres"]
+
+[params]
+
+defaults=true

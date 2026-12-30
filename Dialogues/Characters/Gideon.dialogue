@@ -4,31 +4,37 @@ if not GameStates.Checkpoint_One[Enums.CHECKPOINT_ONE.SCREAM_INVESTIGATION_SCENE
 else:
 	You: Good afternoon, Mr. Gideon.
 	Gideon: What do you want?
-	You: Straight to the point, I see. Good. As you've noticed, there's been a murder among the passengers. I'd like to ask you a few questions about it, if that's all right.]
-	Gideon (shrugs): Go ahead. I have nothing to hide.
-	You: Right.
-	How do you wish to continue the conversation
-	- Question
+	- Question [if not GameStates.has_done("gideon_question")]
 		You: Where were you last night?
 		Gideon: Protecting Lord Henry, as I always do.
-		You: Did you hear any suspicious sounds or movements from the other cabins?]
-		Gideon: Maybe I did, maybe I didn't. I pay little attention to matters that do not concern Lord Henry.
-		You: Did you notice any strange or unusual movements from Lord Henry yesterday?
-		Gideon: Let's end this here. The movements of nobles need not concern commoners like yourself.
-	- Pressure 
+		You: Did you hear any suspicious sounds or notice unusual movements from Lord Henry?
+		Gideon: The movements of nobles need not concern commoners like yourself.
+		do GameStates.add_suspect_note("Gideon", "Stonewalled questioning; claims he spent all night guarding Lord Henry.")
+		do GameStates.mark_done("gideon_question", 1)
+	- Recap what he said ✓ [if GameStates.has_done("gideon_question")]
+		You: I already questioned Gideon. He gave me nothing — just claimed he was guarding Lord Henry all night.
+	- Summon for Diana & search his luggage [if GameStates.has_diana_search_permission and not GameStates.has_done("gideon_search")]
+		You: The Enforcer wishes to speak to you. Even if Lord Henry can protect you, can he protect your family from the Wolf Corps?
+		Gideon (hesitating): ...Sigh. Very well. The first-class cabin is off-limits to you.
+		He leaves. You slip into First Class and inspect his spartan luggage.
+		Tucked inside is a faded photo of a younger Gideon in plain green Songhai military gear — scribbled on the back, '88th guerrilla squadron.'
+		Beneath the seat sits an expensive empty bottle. You sniff it... oddly, it doesn't smell like alcohol.
+		You (in your mind): An ex-Songhai soldier serving a Mercian noble? Something doesn't add up — Lord Henry might know how he hired him.
+		set GameStates.searched_gideon_luggage = true
+		do GameStates.add_clue("gideon_photo", "Faded Soldier Photo", "Found in Gideon's luggage.", "A faded photo of a younger Gideon holding a rifle in Songhai army gear. The back reads '88th guerrilla squadron.'")
+		do GameStates.add_clue("poison_bottle", "Suspicious Empty Bottle", "Tucked under the First-Class seat.", "An expensive-looking bottle found beneath the seat, yet it doesn't smell like alcohol at all.")
+		do GameStates.add_suspect_note("Gideon", "Hid a faded 88th Guerrilla Squadron photo and an empty bottle that doesn't smell like alcohol.")
+		do GameStates.mark_done("gideon_search", 1)
+	- Recap his luggage ✓ [if GameStates.has_done("gideon_search")]
+		You: I've already searched Gideon's luggage. I found a faded photo of him in the 88th Guerrilla Squadron and that empty liquor bottle that doesn't smell like alcohol.
+	- Pressure
 		You: I know you know something about the murder. Spill it.
-		Gideon: I know nothing.
-		You: But...
-		Gideon: Are we done here?
-	- Inquire
-		 You need an object or existing knowlege to inquire 
-	- Accuse 
-		You: I know that you are the killer
-		Gideon: I am not the killer.
-		You: I—
-		Gideon: Are we done here?
+		Gideon: I know nothing. Are we done here?
+	- Accuse
+		You: I know that you are the killer.
+		Gideon: I am not the killer. Are we done here?
 	- Threaten
-		You: Fess up, or I'll be reporting you to the Wolves now.
+		You: Fess up, or I'll report you to the Wolves.
 		Gideon: Sure, go ahead.
-	- Do nothing
+	- Leave
 => END

@@ -1,0 +1,42 @@
+~ start
+# Day 2 Morning Report to Diana Robinson
+You walk up to Diana. She seems much calmer compared to the day before; still, she scans you with suspicion.
+Diana: Did you find the killer, or have you finally come to confess?
+You: My apologies, but neither. I have found something, though.
+
+~ report_menu
+- Tell findings [if GameStates.heard_midnight_conversation]
+	You: I've asked around the passengers, those willing to talk at least. It seems something did happen last night.
+	Diana: What exactly?
+	You: I can't be too certain, but apparently two passengers were conversing last night — past midnight.
+	Diana: What were their identities?
+	You: Don't know. Whoever spoke kept their voices low. In my opinion, there's a high chance your partner was one of them.
+	Diana: What makes you say that?
+	You: He was found in the dining car, wasn't he?
+	Diana: Hmm...
+	=> report_menu
+- Present evidence (Missing Cups) [if GameStates.found_missing_cups]
+	You: There was something else I found. Cups — a tray of eight cups in the kitchen. Two of them are missing.
+	Diana: Does it have something to do with the passengers that spoke last night?
+	You: Most likely.
+	Diana: How odd. Did he... I can't tell much from just this. I need more information.
+	=> report_menu
+- Inquire about Godswill's belongings
+	You: Say, was your partner here that night? The night he was murdered?
+	Diana: ...Fine. I wouldn't know his location. I was asleep back then.
+	You: Can I go through his belongings? You can watch me do it. Any bit of information helps.
+	Diana: ...Fine. Do it quick.
+	Under Diana's watchful gaze, you ruffle through the suitcase beside her — clothes, an Eadricsburh itinerary, official documents.
+	Tucked expertly into the bottom lining, your fingers brush a thin, unmarked booklet with a tiny brass lock. A diary.
+	You: Did your partner like writing?
+	Diana: No, not that I know of.
+	The train jolts over a rail joint. Using the momentary lapse in her focus, you slip the locked diary into your coat!
+	do GameStates.add_clue("locked_diary", "Godswill's Locked Diary", "Hidden in the lining of Godswill's suitcase.", "A thin unmarked journal sealed with a tiny brass lock. Open your Detective Notebook [Tab] to unlock it if you have the right key.")
+	do GameStates.add_suspect_note("Diana Robinson", "Was asleep the night of the murder and didn't know Godswill kept a hidden diary.")
+	You: All done. Before I go, may I use your name to search the other passengers' luggage?
+	Diana: Fine. We reach the station tomorrow. For your sake, I hope you have an answer before then.
+	set GameStates.has_diana_search_permission = true
+	do GameStates.use_action(1)
+	=> END
+- Leave for now
+	=> END

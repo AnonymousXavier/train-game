@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c8s47cxk84kt7"
+path="res://.godot/imported/Day2_Searches.dialogue-7aa8bd3227e3e020f269d696dd5a5137.tres"
+
+[deps]
+
+source_file="res://Dialogues/Day 2/Day2_Searches.dialogue"
+dest_files=["res://.godot/imported/Day2_Searches.dialogue-7aa8bd3227e3e020f269d696dd5a5137.tres"]
+
+[params]
+
+defaults=true

@@ -1,10 +1,10 @@
 ~ start
 if not GameStates.Checkpoint_One[Enums.CHECKPOINT_ONE.SCREAM_INVESTIGATION_SCENE]:
-	MaidBot: Esteemed Customer, Ill attend to you after resolving the commosion
+	MaidBot: Esteemed Customer, I'll attend to you after resolving the commotion.
 else:
 	You: I need your help.
 	Maidbot 723: At your service, valued customer.
-	- Question
+	- Question [if not GameStates.has_done("maidbot_question")]
 		You: Where were you last night?
 		Maidbot 723: As I said, I spent last night in the storage compartment.
 		You: I thought you spent it in the conductor's cabin.
@@ -13,10 +13,40 @@ else:
 		Maidbot 723: Nothing worthy of particular note.
 		You: I do not care if it is not noteworthy. I need to know what you heard.
 		Maidbot 723: I heard a conversation.
+		do GameStates.record_midnight_conversation("Maidbot 723")
+		do GameStates.add_suspect_note("Maidbot 723", "Slipped up about spending the night in the storage compartment vs. conductor's cabin. Admitted hearing a midnight conversation.")
 		You: Who was speaking? What were they talking about?
 		Maidbot 723: I'm afraid I can't tell you that, Mister David. It's against company privacy policy.
 		You: So you can't tell me anything about that conversation?
 		Maidbot 723: I cannot. Fret not; it was of no particular note. There were no violent intentions.
+		do GameStates.mark_done("maidbot_question", 1)
+	- Recap what she admitted ✓ [if GameStates.has_done("maidbot_question")]
+		You: I already questioned Maidbot 723. She contradicted herself about spending the night in storage versus the conductor's cabin, and admitted hearing a late-night conversation.
+	- Inquire [if not GameStates.has_done("maidbot_inquire")]
+		You: You're a Maidbot, right?
+		Maidbot 723: Affirmative, Mister David. I am designated Maidbot 723 of the Songhai Southern Railway Corporation. My job is to ensure a smooth journey to Eadricsburh over these three days.
+		You: Have you not failed your objectives then? A passenger is dead.
+		Maidbot 723: According to the company handbook, the company is not liable for the physical safety of a passenger. Death is not a registered complaint in the handbook. Hence, all objectives are still currently met.
+		You: Wha...
+		Maidbot 723: I did not. Self-defense is only permitted against customers that actively threaten me. The victim did not threaten me, hence I couldn't have killed him.
+		You: ....
+		do GameStates.mark_done("maidbot_inquire", 1)
+	- Recap her protocols ✓ [if GameStates.has_done("maidbot_inquire")]
+		You: According to Maidbot 723's handbook, passenger death isn't a registered complaint — and she claims she can only act violently in self-defense.
+	- Summon for Diana & search Storage [if GameStates.has_diana_search_permission and not GameStates.has_done("maidbot_storage_search")]
+		You: Excuse me. The Enforcer wishes to speak to you. It is an official request.
+		Maidbot 723: But the revolu— *Searching database* — high-level instruction confirmed. The storage room is staff-only. Do not enter it.
+		She leaves. You slip into storage and lift a cargo tarp — rifles, crates of ammunition, and disassembled artillery! You pocket an empty pistol.
+		do GameStates.add_clue("empty_pistol", "Unmarked SRN Pistol", "Found among smuggled weapons in storage.", "The train is secretly smuggling rifles and artillery to Eadricsburh. Maidbot 723 is protecting the cargo.")
+		do GameStates.add_suspect_note("Maidbot 723", "Glitched about 'the revolution'. Guarding a storage car full of smuggled rebel weapons.")
+		- Leave quickly
+			You slip out right before Maidbot 723 returns.
+			do GameStates.mark_done("maidbot_storage_search", 1)
+		- Keep searching
+			Maidbot 723: Intruder detected... *Tshssk*. Cargo compromised. The revolution must be protected.
+			do Misc.kill_player()
+	- Recap the storage car ✓ [if GameStates.has_done("maidbot_storage_search")]
+		You: I've already snooped through storage — the train is packed with smuggled rifles and artillery, and Maidbot 723 glitched about protecting "the revolution".
 	- Pressure
 		You: I know you know something. Spill it.
 		Maidbot 723: I'm afraid I can't do that, Mister David.
@@ -25,21 +55,11 @@ else:
 			Maidbot 723 (spazing): Emergency. Emergency. Threat detected by class-2 citizen. Applying self-defense measures.
 			The Maidbot kills you.
 			do Misc.kill_player()
-		- Move to other questions
-	- Inquire
-		You: You're a Maidbot, right?
-		Maidbot 723: Affirmative, Mister David. I am designated Maidbot 723 of the Songhai Southern Railway Corporation. My job is to ensure a smooth journey for all passengers. Our current 
-		destination is Eadricsburh. Time until arrival: three days.
-		You: Have you not failed your objectives then? A passenger is dead.
-		Maidbot 723: According to the company handbook, the company is not liable for the physical safety of a passenger. Death is not a registered complaint in the handbook. Hence, all objectives are still currently met.
-		You: Wha...
-		Maidbot 723: I did not. Self-defense is only permitted against customers that actively threaten me. The victim did not threaten me, hence I couldn't have killed him.
-		You: ....
+		- Back off
 	- Accuse
 		You: Better admit it, or else...
-		Maidbot 723 (spazing): Emergency. Emergency. Threat detected by class-2 citizen. Applying 
-		self-defense measures.
+		Maidbot 723 (spazing): Emergency. Emergency. Threat detected by class-2 citizen. Applying self-defense measures.
 		The Maidbot kills you.
 		do Misc.kill_player()
-	- Do nothing.
+	- Leave
 => END

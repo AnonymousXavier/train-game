@@ -3,65 +3,94 @@
 [ext_resource type="Script" uid="uid://cdfm28panxhod" path="res://Scenes/UI/Components/balloon.gd" id="1_36de5"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_a8ve6"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="3_72ixx"]
+[ext_resource type="Shader" path="res://Shaders/portrait_rim.gdshader" id="4_rim"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.329412, 0.329412, 0.329412, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+bg_color = Color(0.05, 0.04, 0.05, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.26, 0.20, 0.65)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ri4m3"]
-bg_color = Color(0.121569, 0.121569, 0.121569, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+bg_color = Color(0.22, 0.13, 0.09, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.80, 0.40, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e0njw"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.6, 0.6, 0.6, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+bg_color = Color(0.07, 0.05, 0.06, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.68, 0.52, 0.28, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkmqt"]
-bg_color = Color(0, 0, 0, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
+bg_color = Color(0.05, 0.04, 0.05, 0.91)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.58, 0.32, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [sub_resource type="Theme" id="Theme_qq3yp"]
-default_font_size = 20
+default_font_size = 18
+Button/colors/font_color = Color(0.95, 0.91, 0.84, 1)
+Button/colors/font_focus_color = Color(1, 0.93, 0.72, 1)
+Button/colors/font_hover_color = Color(1, 0.93, 0.72, 1)
 Button/styles/disabled = SubResource("StyleBoxFlat_spyqn")
 Button/styles/focus = SubResource("StyleBoxFlat_ri4m3")
-Button/styles/hover = SubResource("StyleBoxFlat_e0njw")
+Button/styles/hover = SubResource("StyleBoxFlat_ri4m3")
 Button/styles/normal = SubResource("StyleBoxFlat_e0njw")
-MarginContainer/constants/margin_bottom = 15
-MarginContainer/constants/margin_left = 30
-MarginContainer/constants/margin_right = 30
-MarginContainer/constants/margin_top = 15
+MarginContainer/constants/margin_bottom = 12
+MarginContainer/constants/margin_left = 22
+MarginContainer/constants/margin_right = 22
+MarginContainer/constants/margin_top = 10
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_qkmqt")
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_Left"]
+shader = ExtResource("4_rim")
+shader_parameter/outline_color = Color(0.96, 0.93, 0.86, 0.92)
+shader_parameter/outline_width = 3.0
+shader_parameter/dim_amount = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMat_Right"]
+shader = ExtResource("4_rim")
+shader_parameter/outline_color = Color(0.96, 0.93, 0.86, 0.92)
+shader_parameter/outline_width = 3.0
+shader_parameter/dim_amount = 0.0
 
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001
@@ -113,13 +142,64 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_qq3yp")
 
-[node name="MarginContainer" type="MarginContainer" parent="Balloon" unique_id=1869951857]
+[node name="BottomShade" type="ColorRect" parent="Balloon"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -219.0
+offset_top = -220.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.02, 0.015, 0.025, 0.42)
+
+[node name="LeftPortrait" type="TextureRect" parent="Balloon"]
+unique_name_in_owner = true
+material = SubResource("ShaderMat_Left")
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -410.0
+offset_right = 334.0
+offset_bottom = 14.0
+grow_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightPortrait" type="TextureRect" parent="Balloon"]
+unique_name_in_owner = true
+material = SubResource("ShaderMat_Right")
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -334.0
+offset_top = -410.0
+offset_right = -14.0
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="Balloon" unique_id=1869951857]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -345.0
+offset_top = -182.0
+offset_right = 345.0
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -131,59 +211,80 @@ mouse_filter = 1
 [node name="MarginContainer" type="MarginContainer" parent="Balloon/MarginContainer/PanelContainer" unique_id=1965633518]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer" unique_id=788462041]
+[node name="VBoxOuter" type="VBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TopHeader" type="HBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/VBoxOuter"]
 layout_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=167567675]
+[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/VBoxOuter/TopHeader" unique_id=1279307695]
+unique_name_in_owner = true
+modulate = Color(0.98, 0.82, 0.46, 1)
 layout_mode = 2
 size_flags_horizontal = 3
-
-[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1279307695]
-unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.501961)
-layout_mode = 2
 mouse_filter = 1
 bbcode_enabled = true
-text = "Character"
+text = "[center]Character[/center]"
 fit_content = true
 scroll_active = false
 
-[node name="DialogueLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=748248589 instance=ExtResource("2_a8ve6")]
+[node name="Skip" type="Button" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/VBoxOuter/TopHeader" unique_id=742291708]
 unique_name_in_owner = true
 layout_mode = 2
+focus_mode = 0
+theme_override_font_sizes/font_size = 12
+text = "SKIP >>"
+
+[node name="Divider" type="ColorRect" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/VBoxOuter"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.76, 0.58, 0.32, 0.45)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/VBoxOuter" unique_id=788462041]
+layout_mode = 2
 size_flags_vertical = 3
+
+[node name="DialogueLabel" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/VBoxOuter/HBoxContainer" unique_id=748248589 instance=ExtResource("2_a8ve6")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.94, 0.91, 0.85, 1)
 text = "Dialogue..."
 
-[node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=2124218796]
-custom_minimum_size = Vector2(20, 10)
+[node name="Control" type="Control" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/VBoxOuter/HBoxContainer" unique_id=2124218796]
+custom_minimum_size = Vector2(20, 12)
 layout_mode = 2
 size_flags_vertical = 8
 
-[node name="Progress" type="Polygon2D" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=811015225]
+[node name="Progress" type="Polygon2D" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/VBoxOuter/HBoxContainer/Control" unique_id=811015225]
 unique_name_in_owner = true
-polygon = PackedVector2Array(0, 0, 10, 10, 20, 0)
+color = Color(0.98, 0.80, 0.42, 1)
+polygon = PackedVector2Array(0, 0, 8, 9, 16, 0)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/Control" unique_id=1032059839]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Balloon/MarginContainer/PanelContainer/MarginContainer/VBoxOuter/HBoxContainer/Control" unique_id=1032059839]
 libraries/ = SubResource("AnimationLibrary_1337t")
 autoplay = &"progress"
 
 [node name="ResponsesMenu" type="VBoxContainer" parent="Balloon" unique_id=1883926089 node_paths=PackedStringArray("response_template")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -290.5
-offset_top = -35.0
-offset_right = 290.5
-offset_bottom = 35.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -360.0
+offset_right = 260.0
+offset_bottom = -194.0
 grow_horizontal = 2
-grow_vertical = 2
-size_flags_vertical = 8
-theme_override_constants/separation = 2
-alignment = 1
+grow_vertical = 0
+theme_override_constants/separation = 6
+alignment = 2
 script = ExtResource("3_72ixx")
 response_template = NodePath("ResponseExample")
 
@@ -191,18 +292,9 @@ response_template = NodePath("ResponseExample")
 layout_mode = 2
 text = "Response example"
 
-[node name="Skip" type="Button" parent="Balloon" unique_id=742291708]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 1013.0
-offset_top = 590.0
-offset_right = 1062.0
-offset_bottom = 624.0
-text = "SKIP"
-
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2128110040]
 unique_name_in_owner = true
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="response_selected" from="Balloon/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]
-[connection signal="pressed" from="Balloon/Skip" to="." method="_on_skip_pressed"]
+[connection signal="pressed" from="Balloon/MarginContainer/PanelContainer/MarginContainer/VBoxOuter/TopHeader/Skip" to="." method="_on_skip_pressed"]
